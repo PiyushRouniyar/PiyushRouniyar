@@ -16,8 +16,8 @@ GIF_BUDGETS_MB: dict[str, float] = {
     "eren-rumbling-hero.gif": 4.2,
     "colossal-army.gif": 1.65,
     "apocalyptic-landscape.gif": 1.55,
-    "rumbling-footer.gif": 1.55,
-    "rumbling-divider.gif": 0.40,
+    "rumbling-footer.gif": 1.65,
+    "rumbling-divider.gif": 0.45,
     "ash-steam.gif": 0.40,
 }
 DEFAULT_GIF_BUDGET_MB = 2.5
