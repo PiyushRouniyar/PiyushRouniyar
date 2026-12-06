@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import argparse
 import re
-import sys
 from pathlib import Path
 from urllib.parse import unquote
 
@@ -14,25 +13,18 @@ from PIL import Image, ImageSequence
 ROOT = Path(__file__).resolve().parent.parent
 README_PATH = ROOT / "README.md"
 ASSETS_DIR = ROOT / "assets"
-RUMBLING_DIR = ASSETS_DIR / "rumbling"
+AOT_DIR = ASSETS_DIR / "aot"
 
 GIF_LIMITS_MB: dict[str, float] = {
-    "eren-rumbling-hero.gif": 5.0,
-    "colossal-army.gif": 3.0,
-    "apocalyptic-landscape.gif": 3.0,
-    "rumbling-footer.gif": 3.0,
-    "rumbling-divider.gif": 0.6,
-    "ash-steam.gif": 0.6,
+    "aot-peaceful-dawn.gif": 3.5,
+    "aot-fight-action.gif": 2.2,
+    "aot-rumbling-finale.gif": 4.5,
+    "aot-divider.gif": 0.4,
 }
 TOTAL_ASSETS_LIMIT_MB = 15.0
 
-# Static fallback files documented in docs/asset-guide.md (kept intentionally)
 DOCUMENTED_FALLBACK_RELPATHS = {
-    "assets/rumbling/hero/eren-rumbling-hero.png",
-    "assets/rumbling/static/colossal-army.png",
-    "assets/rumbling/static/apocalyptic-landscape.png",
-    "assets/rumbling/static/rumbling-footer.png",
-    "assets/rumbling/static/github-intelligence-fallback.png",
+    "assets/aot/hero/aot-peaceful-dawn.png",
 }
 
 FORBIDDEN_HTML_PATTERNS = [
@@ -54,7 +46,6 @@ PLACEHOLDER_PATTERNS = [
 
 
 def extract_refs(markdown: str) -> tuple[list[tuple[str, str]], list[str]]:
-    """Return (image_refs, link_urls) extracted from HTML and Markdown tags."""
     img_refs: list[tuple[str, str]] = []
     for m in re.finditer(r"<img\b([^>]*)>", markdown, re.I | re.S):
         attrs = m.group(1)
@@ -75,11 +66,9 @@ def extract_refs(markdown: str) -> tuple[list[tuple[str, str]], list[str]]:
 
 
 def check_url(url: str) -> tuple[bool, str]:
-    """Verify an external HTTP/HTTPS URL responds cleanly."""
     headers = {"User-Agent": "Mozilla/5.0 (compatible; ReadmeValidator/1.0)"}
     try:
         r = requests.get(url, headers=headers, timeout=15, allow_redirects=True)
-        # LinkedIn commonly returns 999 to automated requests; note cleanly
         if r.status_code == 999 and "linkedin.com" in url:
             return True, "HTTP 999 (LinkedIn bot-wall, URL syntax valid)"
         if 200 <= r.status_code < 400:
@@ -95,15 +84,12 @@ def main() -> int:
     args = parser.parse_args()
 
     errors: list[str] = []
-    warnings: list[str] = []
-
     if not README_PATH.exists():
         print("ERROR: README.md does not exist.")
         return 1
 
     text = README_PATH.read_text(encoding="utf-8")
 
-    # 1. Compatibility & placeholder checks
     for pattern, label in FORBIDDEN_HTML_PATTERNS:
         if pattern.search(text):
             errors.append(f"GitHub compatibility violation: {label}")
@@ -111,7 +97,6 @@ def main() -> int:
         if pattern.search(text):
             errors.append(f"Placeholder text detected matching /{pattern.pattern}/")
 
-    # 2. Image & link checks
     img_refs, link_urls = extract_refs(text)
     used_local_relpaths: set[str] = set()
     external_urls: set[str] = set()
@@ -141,11 +126,10 @@ def main() -> int:
             else:
                 used_local_relpaths.add(clean_rel.replace("\\", "/"))
 
-    # 3. Empty directories & orphan asset detection
-    if RUMBLING_DIR.exists():
-        for d in sorted(RUMBLING_DIR.rglob("*")):
+    if AOT_DIR.exists():
+        for d in sorted(AOT_DIR.rglob("*")):
             if d.is_dir() and not any(d.iterdir()):
-                errors.append(f"Empty directory under assets/rumbling: {d.relative_to(ROOT)}")
+                errors.append(f"Empty directory under assets/aot: {d.relative_to(ROOT)}")
 
     total_bytes = 0
     for asset in sorted(ASSETS_DIR.rglob("*")):
@@ -173,7 +157,6 @@ def main() -> int:
     if total_mb > TOTAL_ASSETS_LIMIT_MB:
         errors.append(f"Total asset footprint {total_mb:.2f} MB exceeds {TOTAL_ASSETS_LIMIT_MB:.2f} MB")
 
-    # 4. Network checks
     if not args.skip_network:
         print(f"Checking {len(external_urls)} external URLs...")
         for url in sorted(external_urls):
@@ -182,11 +165,6 @@ def main() -> int:
             print(f"  [{status}] {msg} -> {url}")
             if not ok:
                 errors.append(f"External URL failed ({msg}): {url}")
-
-    if warnings:
-        print("\nWarnings:")
-        for w in warnings:
-            print(f"  - {w}")
 
     if errors:
         print("\nValidation FAILED:")

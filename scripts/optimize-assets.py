@@ -11,21 +11,17 @@ from PIL import Image, ImageSequence
 ROOT = Path(__file__).resolve().parent.parent
 ASSETS_DIR = ROOT / "assets"
 
-# Byte budgets matching docs/design-system.md
 GIF_BUDGETS_MB: dict[str, float] = {
-    "eren-rumbling-hero.gif": 4.2,
-    "colossal-army.gif": 1.65,
-    "apocalyptic-landscape.gif": 1.55,
-    "rumbling-footer.gif": 1.65,
-    "rumbling-divider.gif": 0.45,
-    "ash-steam.gif": 0.40,
+    "aot-peaceful-dawn.gif": 3.0,
+    "aot-fight-action.gif": 1.8,
+    "aot-rumbling-finale.gif": 4.2,
+    "aot-divider.gif": 0.25,
 }
 DEFAULT_GIF_BUDGET_MB = 2.5
 TOTAL_ASSETS_BUDGET_MB = 15.0
 
 
 def build_global_palette(frames: list[Image.Image], colors: int) -> Image.Image:
-    """Build a single shared adaptive palette image from sampled frames to avoid flicker."""
     sample_indices = sorted({0, len(frames) // 4, len(frames) // 2, (3 * len(frames)) // 4, len(frames) - 1})
     w, h = frames[0].size
     strip = Image.new("RGB", (w, h * len(sample_indices)))
@@ -41,12 +37,8 @@ def save_optimized_gif(
     colors: int,
     dither: Image.Dither = Image.Dither.FLOYDSTEINBERG,
 ) -> int:
-    """Quantize frames against a shared global palette and save an optimized looping GIF."""
     palette_img = build_global_palette(frames, colors=colors)
-    quantized = [
-        f.convert("RGB").quantize(palette=palette_img, dither=dither)
-        for f in frames
-    ]
+    quantized = [f.convert("RGB").quantize(palette=palette_img, dither=dither) for f in frames]
     quantized[0].save(
         dest,
         save_all=True,
@@ -60,7 +52,6 @@ def save_optimized_gif(
 
 
 def optimize_gif(path: Path, max_mb: float) -> tuple[int, int, str]:
-    """Optimize an animated GIF until it sits safely below max_mb."""
     before = path.stat().st_size
     max_bytes = int(max_mb * 1024 * 1024)
 
@@ -69,12 +60,11 @@ def optimize_gif(path: Path, max_mb: float) -> tuple[int, int, str]:
         durations: list[int] = []
         for frame in ImageSequence.Iterator(img):
             frames.append(frame.convert("RGB"))
-            durations.append(int(frame.info.get("duration", 70) or 70))
+            durations.append(int(frame.info.get("duration", 83) or 83))
 
     if len(frames) <= 1:
         return before, before, "skipped (single frame)"
 
-    # Progressive palette / subtle frame-decimation ladder to preserve smooth framerate first
     attempts: list[tuple[int, int, Image.Dither]] = [
         (160, 1, Image.Dither.FLOYDSTEINBERG),
         (128, 1, Image.Dither.FLOYDSTEINBERG),
@@ -91,9 +81,7 @@ def optimize_gif(path: Path, max_mb: float) -> tuple[int, int, str]:
     try:
         for colors, stride, dither in attempts:
             sub_frames = frames[::stride]
-            sub_durations = [
-                sum(durations[i : i + stride]) for i in range(0, len(durations), stride)
-            ]
+            sub_durations = [sum(durations[i : i + stride]) for i in range(0, len(durations), stride)]
             size = save_optimized_gif(sub_frames, sub_durations, tmp_path, colors=colors, dither=dither)
             chosen_note = f"{colors} colors, stride={stride}, dither={dither.name}"
             if size < best_size or before > max_bytes:
@@ -112,7 +100,6 @@ def optimize_gif(path: Path, max_mb: float) -> tuple[int, int, str]:
 
 
 def optimize_png(path: Path) -> tuple[int, int]:
-    """Losslessly re-compress a PNG asset with maximum zlib compression."""
     before = path.stat().st_size
     tmp_path = path.with_suffix(".opt.tmp.png")
     try:
@@ -131,7 +118,6 @@ def optimize_png(path: Path) -> tuple[int, int]:
 
 
 def iter_assets(root: Path) -> Iterable[Path]:
-    """Yield all files inside the assets directory sorted deterministically."""
     for p in sorted(root.rglob("*")):
         if p.is_file():
             yield p
@@ -146,8 +132,6 @@ def main() -> int:
     total_after = 0
 
     for asset in iter_assets(args.assets_dir):
-        if asset.name.endswith("-raw.png"):
-            continue
         suffix = asset.suffix.lower()
         if suffix == ".gif":
             budget_mb = GIF_BUDGETS_MB.get(asset.name, DEFAULT_GIF_BUDGET_MB)

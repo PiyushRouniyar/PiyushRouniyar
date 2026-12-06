@@ -1,71 +1,36 @@
-# THE RUMBLING — VISUAL DESIGN SYSTEM
+# Design System — Multi-Theme Attack on Titan GitHub Profile
 
-Design specification for **Piyush Rouniyar's** Attack on Titan ("The Rumbling") GitHub Profile Portfolio (`PiyushRouniyar/PiyushRouniyar`).
+## Concept & Narrative Arc
 
----
+Rather than committing strictly to a single apocalyptic tone, the profile flows through four complementary visual chapters from **Attack on Titan** while maintaining a restrained, scannable engineering portfolio structure:
 
-## 1. Narrative & Art Direction
-
-- **Central Motif:** Eren Yeager's Founding Titan leading the Rumbling — monumental skeletal scale, marching columns of Colossal Titans, billowing volcanic steam, ember-lit clouds, and desolate horizons.
-- **Tone:** High-budget dark anime cinematography merged with a restrained, classified military intelligence archive.
-- **Visual Rules:**
-  - Never substitute an ordinary muscular Titan for Eren's Founding Titan; preserve the recognizable towering bone ribcage cathedral, elongated articulated spine, and diminutive skull head at the front apex.
-  - Keep crimson strictly as an accent color against deep obsidian and charcoal surfaces.
-  - Zero text embedded inside hero, landscape, or document-texture artwork.
-  - Zero generic SaaS gradients, zero cluttered badges, zero unrelated character collages.
+1. **Peaceful Dawn Beyond the Walls (Hero)** — Quiet determination at sunrise over Paradis green hills and the sea (`aot-peaceful-dawn.gif`), introducing **Piyush Rouniyar · Full-Stack & AI Engineer · Nepal**.
+2. **Survey Corps Wings (`Beyond The Walls`)** — 4x supersampled geometric **Wings of Freedom** emblem (`aot-wings-crest.png`) paired with core engineering focus, `Craft → Build → Test → Deploy` cycle, and the verified **IIC Quest 4.0** win.
+3. **ODM Scout Action (`Projects`)** — Dynamic Shiganshina night-rooftop battle scene (`aot-fight-action.gif`) introducing a clean, **text-only two-column project grid** (deliberately free of per-card images so code links and technical summaries remain primary).
+4. **The Rumbling Horizon (`GitHub Activity` & Finale)** — AoT-themed contribution snake and metrics cards (`#0B0E12`, `#2F4D66`, `#9D2925`, `#D4A156`, `#EDE8DE`), closing with the 3D parallax Founding Titan & advancing Colossal Titans horizon (`aot-rumbling-finale.gif`).
 
 ---
 
-## 2. Color Palette
+## Color Palette
 
-| Token | Name | Hex | Role |
-|---|---|---|---|
-| `--bg-void` | Absolute Black | `#090909` | Primary canvas background, card foundations |
-| `--bg-charcoal` | Deep Charcoal | `#141414` | Surface cards, intelligence panels |
-| `--bg-slate` | Secondary Charcoal | `#1D1A19` | Elevated borders, subtle contrast layers |
-| `--accent-crimson-dark` | Dark Crimson | `#741B1B` | Frame borders, deep atmospheric shadows |
-| `--accent-blood` | Blood Red | `#9D2925` | Primary highlights, status marks, active accents |
-| `--accent-ember` | Burnt Orange | `#B65A34` | Rim light, steam glow, embers |
-| `--text-ash` | Ash Grey | `#77736F` | Muted metadata, timestamps, coordinates |
-| `--text-bone` | Bone White | `#D7D0C4` | Display headings, skeletal highlights |
-| `--text-parchment` | Muted Parchment | `#B9AE99` | Subtitles, military classifications |
-| `--text-primary` | Main Text | `#E9E5DC` | Primary readable copy |
+All banners, SVG charts, badges, and GitHub stats cards share a unified dark-slate palette accented sparingly with Survey Corps steel blue, Founding crimson, and dawn/lightning gold:
 
----
-
-## 3. Typography & Hierarchy
-
-Because GitHub README rendering strips arbitrary CSS `@font-face` rules, typography is handled in two layers:
-
-1. **In-README Native Markdown & HTML Hierarchy:**
-   - Uppercase display headings (`<h1>`, `<h2>`, `<h3>`) paired with monospace-styled military identifiers (`<code>`, `<kbd>`).
-   - High-contrast text hierarchy with generous vertical rhythm and clean `<table>` grids strictly where horizontal alignment improves readability.
-2. **Generated Asset & External Badge Typography:**
-   - **Cinematic Display:** Cinzel / serif-inspired uppercase letterforms (when rendered in custom plates/SVG cards).
-   - **Military Metadata:** `IBM Plex Mono` / `JetBrains Mono` for dossier codes (`PR-001`), sector tags, and stack tokens.
-   - **Body / Interface:** `Space Grotesk` / `Inter` / `DM Sans` proportions for crisp readability on desktop and mobile.
+| Token | Hex | Role |
+| :--- | :--- | :--- |
+| **Abyssal Slate (`C_VOID`)** | `#0B0E12` | Primary dark background canvas, card surfaces, badge base |
+| **Wall Shadow Slate** | `#141920` | Empty contribution tiles, dark cloud troughs |
+| **Survey Corps Pine/Depth** | `#1F3144` | Low contribution intensity, secondary badge label |
+| **Survey Corps Steel (`C_SEA`)** | `#2F4D66` | Primary borders, Wings inner feathers, horizon divider line |
+| **Founding Crimson** | `#9D2925` | High contribution tiles, streak ring accent, Rumbling atmosphere |
+| **Dawn / Lightning Gold** | `#D4A156` | Card titles, peak contribution tiles, Wings sword/rings, sunrise glow |
+| **Parchment Ivory (`C_TEXT`)** | `#EDE8DE` | Primary readable body/heading ink, contribution snake fill, outer Wings feathers |
+| **Ash Muted Slate** | `#8E97A0` | Secondary metadata labels and date captions |
 
 ---
 
-## 4. Layout & Section Architecture
+## Structural Rules & GitHub Compatibility
 
-1. **Section 00 — Opening Cinematic Experience:** Full-width 3:1 `eren-rumbling-hero.gif` centerpiece, identity block (`PIYUSH ROUNIYAR — FULL-STACK & AI ENGINEER`), military metadata line (`PR-001`), and minimal contact badges.
-2. **Section 01 — 01 / PERSONNEL FILE:** Two-column dossier pairing Eren Founding Titan portrait (`founding-titan.png`) with verified bio, specialization, interests, and availability.
-3. **Section 02 — 02 / TECHNOLOGY ARSENAL:** Categorized inventory (Frontend, Backend, Database, AI & Data, Tools & 3D) displaying only repository-verified technologies.
-4. **Section 03 — 03 / CLASSIFIED OPERATIONS:** `colossal-army.gif` transition + dark mission cards featuring custom project thumbnails, verified statuses, stacks, repository links, and verified live URLs.
-5. **Section 04 — 04 / EXPEDITION RECORDS:** `apocalyptic-landscape.gif` banner + verified milestones and hackathon records.
-6. **Section 05 — 05 / GITHUB INTELLIGENCE:** Crimson-themed live GitHub stats, language breakdown, streak telemetry, and the repository's auto-updated crimson contribution snake (`github-contribution-grid-snake.svg`).
-7. **Section 06 — 06 / CURRENT OPERATIONS:** Easy-to-maintain YAML intelligence block covering active building, learning, exploration, and open collaboration tracks.
-8. **Section 07 — FINAL TRANSMISSION:** `rumbling-footer.gif`, closing quote (`"THE WORLD IS MUCH LARGER BEYOND THE WALLS."`), contact links, and `founding-titan-emblem.png` insignia.
-
----
-
-## 5. GitHub Compatibility & Performance Constraints
-
-- **Allowed:** Standard Markdown, GitHub-flavored HTML (`<div>`, `<table>`, `<tr>`, `<td>`, `<p>`, `<img>`, `<a href>`, `<details>`, `<code>`, `<br>`), relative `./assets/...` paths, animated GIFs, verified HTTPS SVG badges/widgets.
-- **Prohibited:** Custom `<style>`/`<script>`, JavaScript, unsupported video tags, WebP animations, external widgets returning 4xx/5xx errors.
-- **Asset Size Budgets:**
-  - Hero GIF (`eren-rumbling-hero.gif`): `<= 5 MB` (target `~3.0–4.5 MB`)
-  - Supporting GIFs (`colossal-army.gif`, `apocalyptic-landscape.gif`, `rumbling-footer.gif`): `<= 3 MB` (target `~1.5–2.5 MB`)
-  - Dividers & ambient strips (`rumbling-divider.gif`, `ash-steam.gif`): `< 500 KB`
-  - Total `assets/` footprint: `< 15 MB`
+- **GitHub-Safe Markup Only:** Uses standard Markdown headings, lists, blockquotes, tables, and safe HTML attributes (`div`, `table`, `tr`, `td`, `img`, `a`, `sub`, `code`, `br`, `p`) — no custom CSS `<style>` blocks, SVG foreignObjects, or `<script>` tags.
+- **No Project Card Images:** The six verified projects (`PlateFlow`, `KhanaLens`, `Urban Flow`, `GharSetu`, `Mind Mess`, `Fuel Price Analysis`) are laid out in a uniform two-column text grid under `aot-fight-action.gif` with concise summaries, verified stacks, and direct links.
+- **Streamlined Section Budget:** Excludes noisy status tickers or redundant sections such as `Current Operations`, keeping total vertical scroll tight and focused on identity, stack, projects, GitHub metrics, and contact.
+- **Automated Snake Sync:** [`.github/workflows/aot-contributions.yml`](../.github/workflows/aot-contributions.yml) keeps [`assets/github-contribution-grid-snake.svg`](../assets/github-contribution-grid-snake.svg) synchronized daily via `Platane/snk@v3` using the exact AoT palette (`#EDE8DE` snake and `#141920,#1F3144,#2F4D66,#9D2925,#D4A156` contribution levels).

@@ -1,4 +1,4 @@
-name: Rumbling Contribution Telemetry Generator
+name: Attack on Titan Contribution Telemetry Generator
 
 on:
   workflow_dispatch:
@@ -19,17 +19,17 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Generate Rumbling Crimson Contribution Graph
+      - name: Generate AoT Contribution Graph
         uses: Platane/snk@v3
         with:
           github_user_name: ${{ github.repository_owner }}
           outputs: |
-            assets/github-contribution-grid-snake.svg?palette=github-dark&color_snake=#D7D0C4&color_dots=#141414,#4A1313,#741B1B,#9D2925,#B65A34
+            assets/github-contribution-grid-snake.svg?palette=github-dark&color_snake=#EDE8DE&color_dots=#141920,#1F3144,#2F4D66,#9D2925,#D4A156
 
       - name: Commit and Push Telemetry SVG
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add assets/github-contribution-grid-snake.svg
-          git diff --cached --quiet || git commit -m "chore: update rumbling contribution telemetry [skip ci]"
+          git diff --cached --quiet || git commit -m "chore: update aot contribution telemetry [skip ci]"
           git push
